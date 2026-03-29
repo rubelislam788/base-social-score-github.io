@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Base Social Score - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space_Grotesk:wght@300;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "surface-container-lowest": "#060e20",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-primary-container": "#6177ff",
+                        "on-error": "#690005",
+                        "surface-dim": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "on-secondary-container": "#aeb9d0",
+                        "primary-fixed": "#dee0ff",
+                        "primary-container": "#000f5e",
+                        "error": "#ffb4ab",
+                        "surface-container": "#171f33",
+                        "on-primary-fixed-variant": "#002ccd",
+                        "surface-variant": "#2d3449",
+                        "on-background": "#dae2fd",
+                        "on-tertiary": "#3f008e",
+                        "inverse-primary": "#2848ee",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "on-secondary-fixed": "#111c2d",
+                        "tertiary-container": "#25005a",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "inverse-surface": "#dae2fd",
+                        "tertiary": "#d2bbff",
+                        "surface-tint": "#bbc3ff",
+                        "primary": "#bbc3ff",
+                        "secondary-container": "#3e495d",
+                        "on-surface-variant": "#c8c5cc",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "surface-container-high": "#222a3d",
+                        "surface-container-highest": "#2d3449",
+                        "outline-variant": "#47464c",
+                        "on-primary": "#001d93",
+                        "on-tertiary-container": "#9964ff",
+                        "background": "#0b1326",
+                        "outline": "#919096",
+                        "on-surface": "#dae2fd",
+                        "surface-container-low": "#131b2e",
+                        "tertiary-fixed": "#eaddff",
+                        "on-secondary": "#263143",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed": "#25005a",
+                        "secondary-fixed": "#d8e3fb",
+                        "secondary": "#bcc7de",
+                        "surface": "#0b1326",
+                        "on-primary-fixed": "#000f5d",
+                        "inverse-on-surface": "#283044"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'grow-y': 'growY 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'gauge-spin': 'gaugeSpin 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards',
+                        'pulse-subtle': 'pulseSubtle 3s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        growY: {
+                            '0%': { transform: 'scaleY(0)', transformOrigin: 'bottom' },
+                            '100%': { transform: 'scaleY(1)', transformOrigin: 'bottom' },
+                        },
+                        gaugeSpin: {
+                            '0%': { transform: 'rotate(-90deg)', opacity: '0' },
+                            '100%': { transform: 'rotate(0deg)', opacity: '1' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(49, 57, 77, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .gauge-conic {
+            background: conic-gradient(from 0deg, #bbc3ff 0%, #000f5e 85%, transparent 85%);
+        }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+
+        body {
+            min-height: max(884px, 100dvh);
+            overflow-x: hidden;
+        }
+
+        /* Micro-interactions */
+        .tap-scale {
+            transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tap-scale:active {
+            transform: scale(0.95);
+        }
+        .nav-item-active {
+            position: relative;
+        }
+        .nav-item-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            width: 4px;
+            height: 4px;
+            background: #bbc3ff;
+            border-radius: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    
+        @keyframes premium-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0px rgba(187, 195, 255, 0)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 15px rgba(187, 195, 255, 0.4)); }
+        }
+        @keyframes shine-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .logo-premium-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: premium-pulse 3s infinite ease-in-out;
+        }
+        .logo-premium-container::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent, rgba(187, 195, 255, 0.4), transparent 30%);
+            animation: shine-rotate 4s linear infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#171f33] flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-3">
+<button class="tap-scale flex items-center justify-center w-10 h-10 -ml-2 rounded-full hover:bg-white/5 active:bg-white/10 transition-colors gap-3">
+<span class="material-symbols-outlined text-[#dae2fd]/60">menu</span>
+</button>
+<div class="logo-premium-container">
+<img alt="Base Social Score Logo" class="h-10 w-10 rounded-full object-cover border-2 border-primary/20" src="https://lh3.googleusercontent.com/aida/ADBb0uhWkLOMDZ9fP73UfIbbThlls1l1Y_tmmmO6eLCs-7H__ezHkVTPVUMzrHdssSIj6fNP2s9JuZ__xxmvA_W492hkfENm7jYRb2tt1R-IUn0RRrKfsH8krAkJ6H9uERKI3pVVc_dox4tyQpXgJa2tk7cMfMwn1WWk4EBziRlvM-oiQNTYSHLm7B2xcUIJTEsgcRdn9kgjZR-qXC5OSaO82U-KL-1lYLBEKv6Be2xuLchWN9BC1qLYLjb-nd3YgsmovgQVdKLU4d5fLDw"/>
+</div>
+</div>
+<button class="tap-scale font-['Manrope'] text-sm tracking-widest uppercase text-[#31394d] bg-primary px-4 py-2 rounded-lg font-bold hover:brightness-110 active:brightness-90 transition-all shadow-lg shadow-primary/10">
+        Check My Score
+    </button>
+</header>
+<main class="pt-24 pb-24 px-6 max-w-md mx-auto space-y-8">
+<!-- Profile Section -->
+<section class="flex items-center gap-4 opacity-0 animate-fade-in-up">
+<div class="relative group cursor-pointer">
+<div class="w-16 h-16 rounded-full p-[2px] bg-gradient-to-tr from-primary to-tertiary transition-transform group-active:scale-90 duration-300">
+<img alt="Alex Rivers" class="w-full h-full rounded-full object-cover" data-alt="Close-up portrait of a young man with a slight smile and professional attire, studio lighting, soft dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCUv_eYcr82XyinMyTd46W74l5EoLtUmS9uM5qsZ5g17G4sE0BnQOPbG-B7tIlQtyOZ86bOXJ4NzcWuT36JCNIhCSXK9Eo3QEoba8ZzE_2iAGP87Py_whChkUTRhq0zK9sgq5Y9O18ZoTD1Zd6DZ5uugn2fgv1UGKqA9o7mhqdvmwb5Yve3BQi_Dd8CP5WYorQKywPQqephEuON-ogYsaFvY11UKLWhoErVEWmb-gHsiN_bJHJWrU3Z4ozNlVB589j0TzOuGPpH81f"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary-fixed rounded-full p-0.5 border-2 border-surface shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-2xl font-extrabold tracking-tight">Alex Rivers</h2>
+<p class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Digital Strategy Lead</p>
+</div>
+</section>
+<!-- Signature Score Gauge -->
+<section class="relative aspect-square w-full flex items-center justify-center surface-container-highest rounded-xl overflow-hidden opacity-0 animate-fade-in-up stagger-1">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent"></div>
+<!-- Gauge Visual -->
+<div class="relative w-64 h-64 flex items-center justify-center animate-gauge-spin">
+<div class="absolute inset-0 rounded-full border-[12px] border-surface-container-low opacity-20"></div>
+<div class="absolute inset-0 rounded-full border-[12px] border-transparent gauge-conic mask-image-[radial-gradient(transparent_60%,black_61%)]"></div>
+<div class="text-center z-10">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-on-surface-variant block mb-2 opacity-0 animate-fade-in-up stagger-2">Base Score</span>
+<div class="font-headline text-8xl font-black text-primary leading-none opacity-0 animate-fade-in-up stagger-3">85</div>
+<div class="flex items-center justify-center gap-1 mt-2 text-tertiary opacity-0 animate-fade-in-up stagger-4">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-label text-sm font-bold">+2.4 pts</span>
+</div>
+</div>
+</div>
+<!-- Accent line -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary"></div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-4">
+<!-- Engagement Card -->
+<div class="tap-scale surface-container p-5 rounded-lg border-l-2 border-primary opacity-0 animate-fade-in-up stagger-2">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-fixed-dim" data-icon="hub">hub</span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest flex items-center gap-1">
+<span class="w-1 h-1 bg-primary rounded-full animate-pulse"></span> Live
+                </span>
+</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Engagement Rate</div>
+<div class="font-headline text-2xl font-bold">4.82%</div>
+</div>
+<!-- Quality Card -->
+<div class="tap-scale surface-container p-5 rounded-lg border-l-2 border-tertiary opacity-0 animate-fade-in-up stagger-3">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="shield_person">shield_person</span>
+<span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">info</span>
+</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Follower Quality</div>
+<div class="font-headline text-2xl font-bold">92<span class="text-sm font-medium text-on-surface-variant">/100</span></div>
+</div>
+<!-- Post Velocity -->
+<div class="tap-scale surface-container p-5 rounded-lg col-span-1 opacity-0 animate-fade-in-up stagger-4">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="speed">speed</span>
+</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Post Velocity</div>
+<div class="font-headline text-xl font-bold">12.4 <span class="text-xs text-on-surface-variant">p/w</span></div>
+</div>
+<!-- Sentiment -->
+<div class="tap-scale surface-container p-5 rounded-lg col-span-1 opacity-0 animate-fade-in-up stagger-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="mood">mood</span>
+</div>
+<div class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider mb-1">Sentiment</div>
+<div class="font-headline text-xl font-bold text-primary">Positive</div>
+</div>
+</section>
+<!-- Score History Chart Section -->
+<section class="surface-container-low rounded-xl p-6 opacity-0 animate-fade-in-up" style="animation-delay: 0.6s">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="font-headline text-lg font-bold">Score History</h3>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">Last 30 Days Activity</p>
+</div>
+<button class="tap-scale font-label text-xs font-bold text-primary p-2 -mr-2 uppercase tracking-wide">VIEW ALL</button>
+</div>
+<!-- Mock Line Chart -->
+<div class="relative h-40 w-full flex items-end justify-between gap-1 group">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+<div class="border-t border-outline-variant/10 w-full"></div>
+</div>
+<!-- Data Points -->
+<div class="w-full h-3/4 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 0.7s">
+<div class="absolute bottom-0 left-0 right-0 h-1/2 bg-primary transition-all duration-700"></div>
+</div>
+<div class="w-full h-2/3 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 0.8s">
+<div class="absolute bottom-0 left-0 right-0 h-2/3 bg-primary transition-all duration-700"></div>
+</div>
+<div class="w-full h-1/2 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 0.9s">
+<div class="absolute bottom-0 left-0 right-0 h-3/4 bg-primary transition-all duration-700"></div>
+</div>
+<div class="w-full h-5/6 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 1.0s">
+<div class="absolute bottom-0 left-0 right-0 h-1/2 bg-primary transition-all duration-700"></div>
+</div>
+<div class="w-full h-4/5 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 1.1s">
+<div class="absolute bottom-0 left-0 right-0 h-full bg-primary shadow-[0_-4px_12px_rgba(187,195,255,0.4)] transition-all duration-700"></div>
+</div>
+<div class="w-full h-2/3 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 1.2s">
+<div class="absolute bottom-0 left-0 right-0 h-4/5 bg-primary transition-all duration-700"></div>
+</div>
+<div class="w-full h-3/4 bg-primary/20 rounded-t-sm relative animate-grow-y" style="animation-delay: 1.3s">
+<div class="absolute bottom-0 left-0 right-0 h-1/2 bg-primary transition-all duration-700"></div>
+</div>
+</div>
+<div class="flex justify-between mt-4 font-label text-[10px] text-on-surface-variant uppercase tracking-tighter">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span>Current</span>
+</div>
+</section>
+<!-- Insights Component -->
+<section class="surface-container-highest p-6 rounded-lg relative overflow-hidden opacity-0 animate-fade-in-up" style="animation-delay: 0.8s">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary/10 rounded-full blur-3xl -mr-12 -mt-12 animate-pulse-subtle"></div>
+<div class="flex items-start gap-4">
+<div class="bg-tertiary-container p-2 rounded-lg shrink-0">
+<span class="material-symbols-outlined text-tertiary animate-pulse" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h4 class="font-headline text-base font-bold text-on-surface mb-1">AI Recommendation</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Boost your score to <span class="text-tertiary font-bold">90+</span> by increasing video content frequency by 15% this week.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-16 px-4 pb-safe bg-[#0b1326]/80 backdrop-blur-xl z-50 border-t border-[#47464c]/15">
+<a class="nav-item-active tap-scale flex flex-col items-center justify-center text-primary font-bold transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="tap-scale flex flex-col items-center justify-center text-[#dae2fd]/40 hover:text-[#dae2fd] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-wider mt-1">Compare</span>
+</a>
+<a class="tap-scale flex flex-col items-center justify-center text-[#dae2fd]/40 hover:text-[#dae2fd] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-['Space_Grotesk'] text-[10px] uppercase tracking-wider mt-1">Pricing</span>
+</a>
+</nav>
+</body></html>

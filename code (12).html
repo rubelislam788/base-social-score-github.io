@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing Plans | Base Social Score</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary": "#d2bbff",
+                        "on-surface": "#dae2fd",
+                        "secondary": "#bcc7de",
+                        "surface-container-high": "#222a3d",
+                        "inverse-surface": "#dae2fd",
+                        "background": "#0b1326",
+                        "inverse-on-surface": "#283044",
+                        "on-primary-container": "#6177ff",
+                        "on-surface-variant": "#c8c5cc",
+                        "secondary-fixed-dim": "#bcc7de",
+                        "on-error": "#690005",
+                        "on-secondary-fixed": "#111c2d",
+                        "tertiary-container": "#25005a",
+                        "surface-variant": "#2d3449",
+                        "secondary-fixed": "#d8e3fb",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "surface-tint": "#bbc3ff",
+                        "surface": "#0b1326",
+                        "outline": "#919096",
+                        "inverse-primary": "#2848ee",
+                        "on-primary": "#001d93",
+                        "primary-container": "#000f5e",
+                        "on-secondary-container": "#aeb9d0",
+                        "surface-dim": "#0b1326",
+                        "on-primary-fixed": "#000f5d",
+                        "on-tertiary-fixed": "#25005a",
+                        "on-background": "#dae2fd",
+                        "tertiary-fixed-dim": "#d2bbff",
+                        "on-tertiary": "#3f008e",
+                        "on-secondary": "#263143",
+                        "secondary-container": "#3e495d",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary-container": "#9964ff",
+                        "primary-fixed": "#dee0ff",
+                        "surface-container": "#171f33",
+                        "on-secondary-fixed-variant": "#3c475a",
+                        "tertiary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#5a00c6",
+                        "surface-container-highest": "#2d3449",
+                        "outline-variant": "#47464c",
+                        "primary-fixed-dim": "#bbc3ff",
+                        "error": "#ffb4ab",
+                        "primary": "#bbc3ff",
+                        "surface-container-low": "#131b2e",
+                        "surface-bright": "#31394d",
+                        "on-primary-fixed-variant": "#002ccd"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95) translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' }
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(0.95)' }
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'pulse-subtle': 'pulseSubtle 2s infinite ease-in-out'
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+        }
+        .pop-in-delayed-1 { animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both; }
+        .pop-in-delayed-2 { animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both; }
+        .pop-in-delayed-3 { animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both; }
+        
+        .btn-glow-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-glow-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(187, 195, 255, 0.3);
+        }
+        .btn-glow-primary:hover {
+            box-shadow: 0 0 25px rgba(187, 195, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="bg-[#0b1326] dark:bg-[#0b1326] flex justify-between items-center w-full px-24 py-6 max-w-full sticky top-0 z-50 bg-opacity-90 backdrop-blur-md">
+<div class="text-xl font-black text-slate-100 dark:text-slate-50 font-headline tracking-tight"><img alt="Base Social Score Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhWkLOMDZ9fP73UfIbbThlls1l1Y_tmmmO6eLCs-7H__ezHkVTPVUMzrHdssSIj6fNP2s9JuZ__xxmvA_W492hkfENm7jYRb2tt1R-IUn0RRrKfsH8krAkJ6H9uERKI3pVVc_dox4tyQpXgJa2tk7cMfMwn1WWk4EBziRlvM-oiQNTYSHLm7B2xcUIJTEsgcRdn9kgjZR-qXC5OSaO82U-KL-1lYLBEKv6Be2xuLchWN9BC1qLYLjb-nd3YgsmovgQVdKLU4d5fLDw"/></div>
+<nav class="hidden md:flex gap-12 items-center">
+<a class="font-headline font-bold tracking-tight text-slate-400 dark:text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-colors px-3 py-1 rounded" href="#">Dashboard</a>
+<a class="font-headline font-bold tracking-tight text-slate-400 dark:text-slate-500 hover:text-slate-200 hover:bg-white/5 transition-colors px-3 py-1 rounded" href="#">Compare</a>
+<a class="font-headline font-bold tracking-tight text-blue-500 dark:text-blue-400 border-b-2 border-blue-500 pb-1" href="#">Pricing</a>
+</nav>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed-variant px-6 py-2 rounded font-headline font-bold text-sm tracking-tight btn-glow-hover scale-95 duration-200 hover:scale-100 active:scale-95 transition-transform">
+            Check My Score
+        </button>
+</header>
+<main class="min-h-screen px-24 py-20">
+<!-- Hero Section -->
+<section class="max-w-4xl mx-auto text-center mb-24">
+<h1 class="font-headline text-5xl md:text-6xl font-extrabold tracking-tighter mb-6 bg-gradient-to-r from-primary via-tertiary to-primary bg-clip-text text-transparent">
+                Scalable Social Intelligence
+            </h1>
+<p class="text-on-surface-variant text-lg font-body max-w-2xl mx-auto leading-relaxed">
+                Choose the foundational layer that powers your social reputation. Transparent metrics, institutional-grade data, and clear visual insights.
+            </p>
+</section>
+<!-- Pricing Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-32 max-w-7xl mx-auto">
+<!-- Starter Plan -->
+<div class="pop-in-delayed-1 bg-surface-container-low rounded-xl p-8 flex flex-col border border-transparent hover:bg-surface-container transition-all duration-300">
+<div class="font-label text-xs uppercase tracking-[0.2em] text-outline mb-4">Foundation</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Starter</h3>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-4xl font-headline font-extrabold">$0</span>
+<span class="text-on-surface-variant font-label text-sm">/ forever</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                        3 searches/day
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                        Basic score overview
+                    </li>
+<li class="flex items-center gap-3 text-sm text-outline">
+<span class="material-symbols-outlined text-outline/40 text-lg" data-icon="cancel">cancel</span>
+                        Historical data
+                    </li>
+</ul>
+<button class="btn-glow-hover w-full py-4 rounded font-headline font-bold text-sm border border-outline-variant hover:bg-white/5 transition-colors text-on-surface">
+                    Get Started
+                </button>
+</div>
+<!-- Pro Plan (Active/Featured) -->
+<div class="pop-in-delayed-2 bg-surface-container rounded-xl p-8 flex flex-col relative scale-105 z-10 overflow-hidden">
+<div class="absolute top-0 right-0 left-0 h-1.5 bg-gradient-to-r from-primary to-tertiary"></div>
+<div class="flex justify-between items-center mb-4">
+<div class="font-label text-xs uppercase tracking-[0.2em] text-primary">Advanced Layer</div>
+<span class="bg-primary/10 text-primary font-label text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-bold animate-pulse-subtle">Best Value</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Pro</h3>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-4xl font-headline font-extrabold">$39</span>
+<span class="text-on-surface-variant font-label text-sm">/ mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                        Unlimited searches
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+                        1 year historical data
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="picture_as_pdf" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        PDF exports
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="monitoring" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+                        Advanced metric drill-down
+                    </li>
+</ul>
+<button class="btn-glow-hover btn-glow-primary w-full py-4 rounded font-headline font-bold text-sm bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed-variant hover:opacity-90 transition-opacity">
+                    Select Plan
+                </button>
+</div>
+<!-- Enterprise Plan -->
+<div class="pop-in-delayed-3 bg-surface-container-low rounded-xl p-8 flex flex-col border border-transparent hover:bg-surface-container transition-all duration-300">
+<div class="font-label text-xs uppercase tracking-[0.2em] text-tertiary mb-4">Monolithic Infrastructure</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Enterprise</h3>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-4xl font-headline font-extrabold">$199</span>
+<span class="text-on-surface-variant font-label text-sm">/ mo</span>
+</div>
+<ul class="space-y-4 mb-10 flex-grow">
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="api" style="font-variation-settings: 'FILL' 1;">api</span>
+                        Full API access
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="support_agent" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+                        24/7 dedicated support
+                    </li>
+<li class="flex items-center gap-3 text-sm text-on-surface">
+<span class="material-symbols-outlined text-tertiary text-lg" data-icon="branding_watermark" style="font-variation-settings: 'FILL' 1;">branding_watermark</span>
+                        White-label reports
+                    </li>
+</ul>
+<button class="btn-glow-hover w-full py-4 rounded font-headline font-bold text-sm border border-outline-variant hover:bg-white/5 transition-colors text-on-surface">
+                    Contact Sales
+                </button>
+</div>
+</div>
+<!-- Comparison Table Section -->
+<section class="max-w-5xl mx-auto">
+<h2 class="font-headline text-3xl font-bold mb-12 text-center">Compare Features</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50">
+<th class="p-6 font-label text-xs uppercase tracking-widest text-on-surface-variant">Feature</th>
+<th class="p-6 font-label text-xs uppercase tracking-widest text-on-surface-variant">Starter</th>
+<th class="p-6 font-label text-xs uppercase tracking-widest text-on-surface-variant text-primary">Pro</th>
+<th class="p-6 font-label text-xs uppercase tracking-widest text-on-surface-variant">Enterprise</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">Daily Queries</td>
+<td class="p-6 text-sm">3</td>
+<td class="p-6 text-sm text-primary font-bold">Unlimited</td>
+<td class="p-6 text-sm font-bold">Unlimited</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">Historical Retention</td>
+<td class="p-6 text-sm text-outline-variant">None</td>
+<td class="p-6 text-sm text-primary">1 Year</td>
+<td class="p-6 text-sm">Unlimited</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">Export Formats</td>
+<td class="p-6 text-sm text-outline-variant">None</td>
+<td class="p-6 text-sm">CSV, PDF</td>
+<td class="p-6 text-sm">Custom API JSON</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">Multi-Account Linking</td>
+<td class="p-6 text-sm">1 Account</td>
+<td class="p-6 text-sm">5 Accounts</td>
+<td class="p-6 text-sm">Unlimited</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">Technical Support</td>
+<td class="p-6 text-sm">Community</td>
+<td class="p-6 text-sm">Priority Email</td>
+<td class="p-6 text-sm">24/7 Dedicated</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-6 text-sm font-medium">API Endpoints</td>
+<td class="p-6 text-sm text-outline-variant">—</td>
+<td class="p-6 text-sm text-outline-variant">—</td>
+<td class="p-6 text-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="check">check</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Decorative Monolith Element -->
+<div class="mt-40 flex justify-center opacity-20">
+<div class="w-96 h-96 bg-gradient-to-t from-primary/30 to-transparent blur-[120px] rounded-full"></div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0b1326] dark:bg-[#0b1326] flex flex-col md:flex-row justify-between items-center w-full px-24 py-12 border-t-0 bg-[#131b2e]">
+<div class="text-lg font-bold text-slate-200 font-headline mb-4 md:mb-0"><img alt="Base Social Score Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ADBb0uhWkLOMDZ9fP73UfIbbThlls1l1Y_tmmmO6eLCs-7H__ezHkVTPVUMzrHdssSIj6fNP2s9JuZ__xxmvA_W492hkfENm7jYRb2tt1R-IUn0RRrKfsH8krAkJ6H9uERKI3pVVc_dox4tyQpXgJa2tk7cMfMwn1WWk4EBziRlvM-oiQNTYSHLm7B2xcUIJTEsgcRdn9kgjZR-qXC5OSaO82U-KL-1lYLBEKv6Be2xuLchWN9BC1qLYLjb-nd3YgsmovgQVdKLU4d5fLDw"/></div>
+<div class="flex gap-8 mb-4 md:mb-0">
+<a class="text-slate-500 dark:text-slate-600 font-['Inter'] text-sm hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="text-slate-500 dark:text-slate-600 font-['Inter'] text-sm hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="text-slate-500 dark:text-slate-600 font-['Inter'] text-sm hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+<a class="text-slate-500 dark:text-slate-600 font-['Inter'] text-sm hover:text-blue-400 transition-colors opacity-80 hover:opacity-100" href="#">Support</a>
+</div>
+<div class="text-slate-500 font-['Inter'] text-sm">© 2026 Base Social Score</div>
+</footer>
+</body></html>
